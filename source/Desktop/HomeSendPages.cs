@@ -130,8 +130,8 @@ internal sealed class HomePage : IPage
         foreach ((string key, string text, string icon) in new[] { ("send", "Send files", "send"),
             ("phone", "Phone", "phone") })
         {
-            // A phone cannot share a folder or host the phone page, so its dock keeps Send files and Text.
-            if (OperatingSystem.IsAndroid() && key is "folder" or "phone")
+            // A phone cannot share a folder, so its dock keeps Send files, Text and Phone.
+            if (OperatingSystem.IsAndroid() && key == "folder")
                 continue;
             dock[key] = C.Button(text, () => Open(sheet == key ? null : key), key == "send", icon);
         }
@@ -720,7 +720,6 @@ internal sealed class SendPage : IPage
             app.Navigate("Phone & browser");
         });
         phone.HorizontalAlignment = HorizontalAlignment.Center;
-        phone.IsVisible = !OperatingSystem.IsAndroid();
         StackPanel right = C.Stack(C.Card(C.Stack(recipient, C.Space(phone, 0, 10))), C.Space(C.Card(C.Stack(C.Point("The recipient stays in control", "They see your name, file count and size, then accept or decline."),
             C.Space(C.Point("Original bytes, verified", "Folders keep their structure. Every file is checked before it's finalized.", "check"), 0, 16)), 20), 0, 16));
         View = C.Stack(C.Header("Share", "Send files", "Pick files, then a device. They approve before anything moves."), C.Columns(C.Card(left), right, 340));
