@@ -24,7 +24,7 @@ internal sealed class DevicesPage : IPage
         }
         View = C.Stack(C.Header("Manage", "Devices", "PCs running hopo on your Wi‑Fi appear here automatically.", C.Inline(C.AsyncButton("Diagnostics", app.Dialogs.DiagnosticsAsync), C.AsyncButton("Connect manually", () => app.Dialogs.PairManuallyAsync(), icon: "pair"), C.Button("Find nearby PCs", Scan, true, "sync"))),
             C.Space(C.Text("Discovery uses mDNS and LAN broadcast, and a new device is approved once on both screens. Paired devices reconnect automatically.", 12, "Muted"), 6), C.Space(status, 22), list,
-            OperatingSystem.IsAndroid() ? new Panel() : C.Space(C.Note("Using your phone?", "Open Phone & browser in the menu and scan its QR code. Phones use the browser page, so no app is needed.", "phone"), 0, 20));
+            C.Space(C.Note("Using your phone?", "Open Phone & browser in the menu and scan its QR code. Phones use the browser page, so no app is needed.", "phone"), 0, 20));
     }
     private string shown = "";
     public void Refresh()
@@ -74,9 +74,6 @@ internal sealed class DevicesPage : IPage
                 C.Space(C.Text(peer.Endpoint + " · public key " + Format.ShortKey(peer.Fingerprint), 11, "Muted"), 0, 12));
             list.Children.Add(C.Space(C.Card(details), 14));
         }
-        // A phone does not host the phone page, so it never has browsers to list.
-        if (OperatingSystem.IsAndroid())
-            return;
         BrowserDevice[] browsers = app.Engine.Browser.Browsers.Where(b => b.Label.Contains(app.Search, StringComparison.OrdinalIgnoreCase) || b.Address.Contains(app.Search, StringComparison.Ordinal)).ToArray();
         list.Children.Add(C.Space(C.Heading("Through the browser", C.Inline(C.Badge(browsers.Length + " active", browsers.Length > 0 ? "Phone" : "Muted", browsers.Length > 0 ? "Phone/14" : "Text/6"), C.Small("Phone & browser settings", () => app.Navigate("Phone & browser")))), 12, 14));
         if (browsers.Length == 0)

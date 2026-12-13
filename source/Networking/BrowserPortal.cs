@@ -4,6 +4,11 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Lantoss.Core;
+#if ANDROID
+// ASP.NET Core does not run on Android; the phone's own small server offers the same request and response members.
+using Lantoss.Networking.PhoneHttp;
+using WebApplication = Lantoss.Networking.PhoneHttp.PhoneHttpServer;
+#else
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -12,6 +17,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+#endif
 using System.Security.Cryptography.X509Certificates;
 
 // Local portal for phones and browsers. HTTPS with the PC's own certificate encrypts it (HTTP only redirects); same-origin, Host, session, approval and CSRF checks restrict requests.
@@ -191,7 +197,11 @@ public sealed partial class BrowserPortal : IDisposable
         if (candidate == null)
             throw new IOException("No browser listening port is available.");
         server = candidate;
+#if ANDROID
+        string[] addresses = candidate.Addresses;
+#else
         string[] addresses = candidate.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Select(a => a.TrimEnd('/')).ToArray();
+#endif
         HttpUrl = addresses.Single(a => a.StartsWith("http:", StringComparison.Ordinal));
         IpUrl = addresses.FirstOrDefault(a => a.StartsWith("https:", StringComparison.Ordinal)) ?? HttpUrl;
         sweeper?.Dispose();
@@ -315,6 +325,9 @@ public sealed partial class BrowserPortal : IDisposable
         if (before != Url)
             Changed?.Invoke();
     }
+#if ANDROID
+    private WebApplication CreateServer(NetworkAdapter network, int port, int? httpsPort) => new(network.Address, port, httpsPort, httpsPort == null ? null : certificate, (remote, next) => Admit(remote.Address.ToString(), next, () => { }), HandleAsync, MaxUploadBytes);
+#else
     private WebApplication CreateServer(NetworkAdapter network, int port, int? httpsPort)
     {
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions { Args = [], ApplicationName = typeof(BrowserPortal).Assembly.FullName, ContentRootPath = store.Root, EnvironmentName = "Production" });
@@ -342,9 +355,10 @@ public sealed partial class BrowserPortal : IDisposable
         return app;
     }
     /// <summary>Runs before TLS and HTTP parsing: blocked addresses and an address holding too many connections are dropped at once.</summary>
-    private Microsoft.AspNetCore.Connections.ConnectionDelegate Admit(Microsoft.AspNetCore.Connections.ConnectionDelegate next) => async connection =>
+    private Microsoft.AspNetCore.Connections.ConnectionDelegate Admit(Microsoft.AspNetCore.Connections.ConnectionDelegate next) => connection => Admit((connection.RemoteEndPoint as IPEndPoint)?.Address.ToString() ?? "", () => next(connection), connection.Abort);
+#endif
+    private async Task Admit(string address, Func<Task> next, Action refuse)
     {
-        string address = (connection.RemoteEndPoint as IPEndPoint)?.Address.ToString() ?? "";
         bool refused;
         lock (gate)
             refused = blocked.Contains(address);
@@ -352,15 +366,15 @@ public sealed partial class BrowserPortal : IDisposable
         {
             if (!refused)
                 Release(addressConnections, address);
-            connection.Abort();
+            refuse();
             return;
         }
         try
         {
-            await next(connection);
+            await next();
         }
         finally { Release(addressConnections, address); }
-    };
+    }
     private static void Release(ConcurrentDictionary<string, int> counts, string key)
     {
         if (counts.AddOrUpdate(key, 0, (_, count) => count - 1) <= 0)
