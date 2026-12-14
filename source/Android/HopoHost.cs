@@ -41,12 +41,13 @@ internal static class HopoHost
                     Directory.Delete(batch, true);
                 }
                 catch (IOException) { }
-            // First run: name the phone after its model and receive into the private inbox. The phone page stays on, like on a PC, so phones without hopo can scan and share.
+            // First run: name the phone after its model and receive into the private inbox. Only hopo Pro hosts the phone page on a phone.
             if (!string.Equals(store.Preferences.ReceiveFolder, Inbox, StringComparison.Ordinal))
                 store.SetPreferences(store.Preferences with
                 {
                     DeviceName = CleanName(deviceName),
                     ReceiveFolder = Inbox,
+                    BrowserSharingEnabled = false,
                     SenderFolders = false
                 });
             Identity = Identity.Portable(store);

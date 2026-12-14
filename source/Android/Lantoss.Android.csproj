@@ -23,10 +23,11 @@
     <!-- Windows-only members of the shared code (Windows key store, registry plans) compile here but are never called. -->
     <NoWarn>$(NoWarn);CA1416;CA1422</NoWarn>
   </PropertyGroup>
-  <!-- The shared transfer, pairing and sync code, and the phone page (served by PhoneHttpServer.cs, since ASP.NET Core does not run on Android). -->
+  <!-- The shared transfer, pairing and sync code, without the phone page server (ASP.NET Core does not run on Android; PhonePageStub.cs stands in). -->
+  <PropertyGroup><PhonePageSkip>../Networking/BrowserPortal.cs;../Networking/BrowserSpaces.cs;../Networking/BrowserTransfers.cs</PhonePageSkip></PropertyGroup>
   <ItemGroup>
     <Compile Include="../Core/*.cs" Exclude="../Core/AssemblyInfo.cs" Link="Core/%(Filename)%(Extension)" />
-    <Compile Include="../Networking/*.cs" Link="Networking/%(Filename)%(Extension)" />
+    <Compile Include="../Networking/*.cs" Exclude="$(PhonePageSkip)" Link="Networking/%(Filename)%(Extension)" />
     <!-- The same screens as hopo on the PC, Mac and Linux: the shared Avalonia shell and pages. Only the desktop start-up files are left out. -->
     <Compile Include="../Desktop/*.cs" Exclude="../Desktop/App.cs;../Desktop/Program.cs" Link="Desktop/%(Filename)%(Extension)" />
     <AvaloniaResource Include="../Desktop/Assets/lantoss-256.png" Link="Assets/lantoss-256.png" />

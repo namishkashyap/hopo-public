@@ -4,11 +4,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Lantoss.Core;
-#if ANDROID
-// ASP.NET Core does not run on Android; the phone's own small server offers the same request and response members.
-using Lantoss.Networking.PhoneHttp;
-using WebApplication = Lantoss.Networking.PhoneHttp.PhoneHttpServer;
-#else
+#if !ANDROID
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
@@ -145,6 +141,11 @@ public sealed partial class BrowserPortal : IDisposable
     public string Url => localNames?.Url is { Length: > 0 } name ? name : IpUrl;
     public string DeviceUrl => localNames?.DeviceUrl ?? "";
     public string LocalAddressStatus { get; private set; } = "Start browser sharing to enable the local name.";
+    /// <summary>Where a trusted browser's upload goes without asking; the phone app gives each upload its own folder.</summary>
+    public Func<string, Manifest, string>? TrustedFolder
+    {
+        get; set;
+    }
     public Func<object[]>? AvailableBrowserDevices
     {
         get; set;
@@ -197,11 +198,7 @@ public sealed partial class BrowserPortal : IDisposable
         if (candidate == null)
             throw new IOException("No browser listening port is available.");
         server = candidate;
-#if ANDROID
-        string[] addresses = candidate.Addresses;
-#else
-        string[] addresses = candidate.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Select(a => a.TrimEnd('/')).ToArray();
-#endif
+        string[] addresses = Addresses(candidate);
         HttpUrl = addresses.Single(a => a.StartsWith("http:", StringComparison.Ordinal));
         IpUrl = addresses.FirstOrDefault(a => a.StartsWith("https:", StringComparison.Ordinal)) ?? HttpUrl;
         sweeper?.Dispose();
@@ -325,9 +322,8 @@ public sealed partial class BrowserPortal : IDisposable
         if (before != Url)
             Changed?.Invoke();
     }
-#if ANDROID
-    private WebApplication CreateServer(NetworkAdapter network, int port, int? httpsPort) => new(network.Address, port, httpsPort, httpsPort == null ? null : certificate, (remote, next) => Admit(remote.Address.ToString(), next, () => { }), HandleAsync, MaxUploadBytes);
-#else
+#if !ANDROID
+    private static string[] Addresses(WebApplication app) => app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Select(a => a.TrimEnd('/')).ToArray();
     private WebApplication CreateServer(NetworkAdapter network, int port, int? httpsPort)
     {
         WebApplicationBuilder builder = WebApplication.CreateSlimBuilder(new WebApplicationOptions { Args = [], ApplicationName = typeof(BrowserPortal).Assembly.FullName, ContentRootPath = store.Root, EnvironmentName = "Production" });
@@ -944,7 +940,7 @@ public sealed partial class BrowserPortal : IDisposable
             string folder = requestedFolder;
             if (FileCatalog.FreeSpace(folder) < total + 64L * 1024 * 1024)
                 throw new IOException("The destination does not have enough free space.");
-            ReceiveDecision decision = session.Trusted ? new(true, folder) : ApproveReceive == null ? new(false, folder) : await ApproveReceive(new(targetSpace == null ? session.Label : session.Label + " → " + targetSpace.Name, "", manifest, folder, FileCatalog.FreeSpace(folder), false, true, targetSpace != null, session.Address, session.Picture), approval.Token);
+            ReceiveDecision decision = session.Trusted ? new(true, targetSpace == null && TrustedFolder != null ? TrustedFolder(folder, manifest) : folder) : ApproveReceive == null ? new(false, folder) : await ApproveReceive(new(targetSpace == null ? session.Label : session.Label + " → " + targetSpace.Name, "", manifest, folder, FileCatalog.FreeSpace(folder), false, true, targetSpace != null, session.Address, session.Picture), approval.Token);
             if (!decision.Accepted)
             {
                 // Three declines within two minutes start a 30-second cooldown, so a declined device cannot flood the PC with prompts.

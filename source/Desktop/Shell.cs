@@ -149,6 +149,8 @@ internal sealed class Shell : IDisposable
     }
     public string Search => search.Text?.Trim() ?? "";
     public static string Platform => OperatingSystem.IsAndroid() ? "phone" : OperatingSystem.IsMacOS() ? "Mac" : OperatingSystem.IsLinux() ? "Linux PC" : "PC";
+    /// <summary>Whether this device hosts the phone page: computers do, a phone does not.</summary>
+    public static bool HostsPhonePage => !OperatingSystem.IsAndroid();
     private readonly DispatcherTimer networkTimer = new() { Interval = TimeSpan.FromSeconds(10) }, later = new() { Interval = TimeSpan.FromMilliseconds(250) };
     private void Later() => later.IsEnabled = true;
     private TextBox search = new();
