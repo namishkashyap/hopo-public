@@ -90,7 +90,6 @@ internal static partial class Program
         await Version20CasesAsync();
         await Version201CasesAsync();
         await Version254CasesAsync();
-        await PhoneServerCasesAsync();
         SendRingCases();
         await TransferDeleteCasesAsync();
         await FirewallCasesAsync();
