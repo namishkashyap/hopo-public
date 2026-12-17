@@ -14,7 +14,7 @@
   <?define GuidMenu = "A011CD1B-FF04-4D11-A596-BE6A2B5FA9FA" ?><?define GuidDesktop = "071DB026-15EB-4CB9-85C9-AB57E552ED20" ?><?define GuidRun = "0F5E83A3-638E-4BC1-919D-B304E378420B" ?><?define GuidShell = "B83E5C0A-C82D-44CC-8508-990CD5326ABD" ?>
   <?define ExplorerPackage = "hopoUsers.Explorer.msix" ?><?define GuidMenuFiles = "F9FAB8C8-BCDD-41BE-9129-86EC813845B4" ?><?define GuidAssets = "E6AB429C-CED7-4BF4-83BB-A8EF465A7674" ?>
   <?endif ?>
-  <Package Name="$(var.AppName)" Manufacturer="hopo" Version="2.8.0" Language="1033" Scope="perUser" UpgradeCode="$(var.AppUpgrade)" Compressed="yes">
+  <Package Name="$(var.AppName)" Manufacturer="hopo" Version="2.8.1" Language="1033" Scope="perUser" UpgradeCode="$(var.AppUpgrade)" Compressed="yes">
     <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer $(var.AppName) version is already installed." />
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
     <Icon Id="LantossIcon" SourceFile="$(var.ReleaseDir)\source\UI\Lantoss.ico" />

@@ -600,7 +600,7 @@ public sealed partial class TransferEngine : IDisposable
     private void CheckDeviceLimit(string fingerprint)
     {
         if (store.Trusted(fingerprint) == null && store.Peers.Count(peer => peer.Paired && !peer.Blocked) >= Edition.MaxPairedDevices)
-            throw new ProtocolException($"The free hopo pairs with up to {Edition.MaxPairedDevices} devices. Forget one in Devices to pair another, or get hopo Pro for unlimited devices.");
+            throw new ProtocolException(OperatingSystem.IsAndroid() ? $"hopo pairs with up to {Edition.MaxPairedDevices} devices. Forget one in Devices to pair another." : $"The free hopo pairs with up to {Edition.MaxPairedDevices} devices. Forget one in Devices to pair another, or get hopo Pro for unlimited devices.");
     }
     private async Task ReceivePairAsync(Stream ssl, TcpClient client, string fingerprint, WireMessage hello, CancellationToken token)
     {

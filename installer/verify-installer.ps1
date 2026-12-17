@@ -20,7 +20,7 @@ function Read-LantossTable([string]$query,[int]$columns) {
 $props = Read-LantossTable 'SELECT `Property`,`Value` FROM `Property`' 2
 $properties = @{}
 foreach ($row in $props) { $properties[$row[0]]=$row[1] }
-if ($properties['ProductVersion'] -ne '2.8.0' -or $properties['ProductName'] -ne $lantossName -or $properties['ALLUSERS']) { throw 'Not the intended per-user package.' }
+if ($properties['ProductVersion'] -ne '2.8.1' -or $properties['ProductName'] -ne $lantossName -or $properties['ALLUSERS']) { throw 'Not the intended per-user package.' }
 $features = Read-LantossTable 'SELECT `Feature`,`Level` FROM `Feature`' 2
 foreach ($expected in @(@('Core','1'),@('Explorer','1'),@('Startup','2'),@('Desktop','2'))) {
     if (-not ($features | Where-Object { $_[0] -eq $expected[0] -and $_[1] -eq $expected[1] })) { throw ('Feature default mismatch: '+$expected[0]) }

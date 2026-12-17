@@ -33,8 +33,8 @@ internal sealed class Shell : IDisposable
     public static readonly string[] Pages = ["Home", "Send", "Transfers", "Devices", "Phone & browser", "History", "Settings"];
     // Menu rows: page, title, subtitle (Share group only) and icon.
 #if ANDROID
-    // A phone cannot host the phone page, share folders or sync them; those pages stay on computers.
-    private static readonly (string Page, string Title, string Detail, string Icon)[] ShareMenu = [("Send", "Send files", "To a PC on your network", "send"), ("Drop folders", "Drop folders", "Send into a folder on your PC", "download"), ("Text & links", "Share text or a link", "Notes, addresses, URLs", "text")];
+    // The free phone app sends files; the other pages are in hopo Pro or stay on computers.
+    private static readonly (string Page, string Title, string Detail, string Icon)[] ShareMenu = [("Send", "Send files", "To a PC on your network", "send")];
     private static readonly (string Page, string Icon)[] ManageMenu = [("Transfers", "transfer"), ("Devices", "devices"), ("History", "history"), ("Settings", "settings")];
 #else
     private static readonly (string Page, string Title, string Detail, string Icon)[] ShareMenu = [("Send", "Send files", "To a PC on your network", "send"), ("Phone & browser", "Phone & browser", "Scan a QR code, no app needed", "phone")];

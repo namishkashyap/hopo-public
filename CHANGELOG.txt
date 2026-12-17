@@ -1,3 +1,12 @@
+2026-12-17 - hopo 2.8.1: a phone can be the server (Pro), fixes for Google Play
+
+hopo Pro for Android hosts the phone page and its own shared spaces, so phones
+share with each other with no computer running: other phones and iPhones scan
+the QR code and use their browser. The free Android app's menu lists only Send
+files, Always accept is a Pro choice in the notification too, and the free
+Android messages no longer point to hopo Pro. Every app is version 2.8.1;
+Android is version code 16.
+
 2026-11-25 - hopo 2.6.8: lighter when idle, sends around problem files, Android app
 
 Windows: hopo no longer rewrites its data file every few seconds while idle,

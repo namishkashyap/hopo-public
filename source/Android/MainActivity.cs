@@ -120,7 +120,7 @@ public sealed class MainActivity : AvaloniaMainActivity
                     await shell.AddSelectionsAsync(paths);
                 else
                 {
-                    Say("Text & links is in hopo Pro. The free hopo sends files: share a file instead.");
+                    Say("hopo sends files. Share a file instead.");
                 }
             });
         });

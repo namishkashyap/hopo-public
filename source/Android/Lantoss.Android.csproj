@@ -7,8 +7,8 @@
     <RootNamespace>Lantoss.Android</RootNamespace><AssemblyName>hopo</AssemblyName>
     <ApplicationId>io.github.namishkashyap.hopo</ApplicationId>
     <ApplicationTitle>hopo</ApplicationTitle>
-    <ApplicationDisplayVersion>2.8.0</ApplicationDisplayVersion><ApplicationVersion>15</ApplicationVersion>
-    <Version>2.8.0</Version><Product>hopo</Product>
+    <ApplicationDisplayVersion>2.8.1</ApplicationDisplayVersion><ApplicationVersion>16</ApplicationVersion>
+    <Version>2.8.1</Version><Product>hopo</Product>
     <!-- Google Play takes the app bundle (.aab); the .apk is for installing directly and for testing. -->
     <AndroidPackageFormats>aab;apk</AndroidPackageFormats>
     <RuntimeIdentifiers>android-arm64;android-arm;android-x64</RuntimeIdentifiers>
