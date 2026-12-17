@@ -63,7 +63,7 @@ public sealed class AndroidApp : AvaloniaAndroidApplication<App>
             .SetContentIntent(PendingIntent.GetActivity(this, id * 4 + 3, open, PendingIntentFlags.Immutable | PendingIntentFlags.UpdateCurrent))
             .AddAction(new Notification.Action.Builder(null, "Decline", Reply(0)).Build())
             .AddAction(new Notification.Action.Builder(null, "Accept", Reply(1)).Build());
-        if (!request.Browser && request.Fingerprint.Length > 0)
+        if (Edition.Pro && !request.Browser && request.Fingerprint.Length > 0)
             builder.AddAction(new Notification.Action.Builder(null, "Always accept", Reply(2)).Build());
         manager.Notify(Tag, id, builder.Build()!);
         return Dismiss;

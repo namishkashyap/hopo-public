@@ -139,9 +139,9 @@ internal sealed class SettingsPage : IPage
             C.Text("History keeps up to 300 recent jobs. Clearing history never deletes received files. The device key is stored in this folder, readable only by your user account.", 12, "Muted"));
         StackPanel settings = C.Stack(C.Header("hopo", "Settings", "Preferences, permissions and security.", save),
             C.Space(C.Columns(C.Card(general), C.Card(transfers), 390), 20), C.Space(C.Columns(C.Card(network), C.Card(security), 390), 20), C.Card(advanced));
-        // The free edition says what hopo Pro adds.
+        // The free edition says what hopo Pro adds; on Android only its limits, since hopo Pro is not sold on Google Play.
         if (!Edition.Pro)
-            settings.Children.Insert(1, C.Space(C.Note($"Free edition: up to {Edition.MaxPairedDevices} devices, {Edition.HistoryDays} days of history", Edition.ProFeatures), 20));
+            settings.Children.Insert(1, C.Space(C.Note($"Free edition: up to {Edition.MaxPairedDevices} devices, {Edition.HistoryDays} days of history", OperatingSystem.IsAndroid() ? "" : Edition.ProFeatures), 20));
         View = settings;
     }
     public void Refresh()
