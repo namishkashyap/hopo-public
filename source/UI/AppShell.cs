@@ -236,7 +236,7 @@ internal sealed class AppShell : IDisposable
         // Every launch starts in user mode; hopo Admin (hopoAdmin.exe) opens in admin mode. Previews render the admin view.
         SetMode(AdminApp || preview, false);
         Version? version = Assembly.GetEntryAssembly()?.GetName().Version;
-        Find<TextBlock>("VersionText").Text = "No account. No cloud. · hopo" + (version == null ? "" : $" {version.Major}.{version.Minor}.{version.Build}");
+        Find<TextBlock>("VersionText").Text = "No account. No cloud. · hopo" + (version == null ? "" : $" {version.Major}.{version.Minor}.{version.Build}") + " · by Namish Kashyap";
         if (!preview)
             Window.Title = AdminApp ? "hopo Admin" : "hopo Users";
         if (store.RecoveryNotice != null)

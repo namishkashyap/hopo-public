@@ -371,7 +371,9 @@ internal sealed class HomePage : IPage
             IsHitTestVisible = false
         };
         Canvas.SetTop(tag, y - (OperatingSystem.IsAndroid() ? 20 : 14));
-        if (right)
+        // A name that would run past the right edge (phones, long names) sits on the left of its dot instead.
+        tag.Measure(Avalonia.Size.Infinity);
+        if (right && x + 18 + tag.DesiredSize.Width <= Size)
             Canvas.SetLeft(tag, x + 18);
         else
             Canvas.SetRight(tag, Size - x + 18);

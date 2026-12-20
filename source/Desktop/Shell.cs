@@ -561,7 +561,7 @@ internal sealed class Shell : IDisposable
         theme.Children.Add(appearance);
         theme.Children.Add(AppearancePicker(true));
         StackPanel bottom = C.Stack(C.Space(new Border { Child = thisDevice, Padding = new(12), CornerRadius = new(14), Background = Theme.Brush("Text/4"), BorderBrush = Theme.Brush("Text/6"), BorderThickness = new(1) }, 14, 12),
-            C.Space(storage, 8), C.Space(storageBar, 10), C.Space(C.Text("No account. No cloud. · hopo 2.0", 12, "Muted"), 14), theme);
+            C.Space(storage, 8), C.Space(storageBar, 10), C.Space(C.Text($"No account. No cloud. · hopo {typeof(Shell).Assembly.GetName().Version?.ToString(3)} · by Namish Kashyap", 12, "Muted"), 14), theme);
         bottom.Margin = new(4, 0, 4, 2);
         // The bottom block sits at the foot of the panel when it fits and scrolls with the rows when the window is short. The phone's status and navigation bars are left out of the height.
         Grid layout = new()

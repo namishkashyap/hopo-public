@@ -35,7 +35,7 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright (c) 2026 namishkashyap</string>
+    <string>Copyright (c) 2026 Namish Kashyap</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>hopo finds nearby computers and phones on your Wi-Fi and sends files directly to them over your local network.</string>
     <key>NSPrincipalClass</key>

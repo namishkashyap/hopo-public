@@ -19,7 +19,7 @@ Re-renders source/Desktop/Assets/lantoss-*.png even when they exist.
 #>
 param(
     [ValidateSet('linux-x64', 'linux-arm64')][string[]]$Rid = @('linux-x64', 'linux-arm64'),
-    [string]$Maintainer = 'namishkashyap <36044596+namishkashyap@users.noreply.github.com>',
+    [string]$Maintainer = 'Namish Kashyap <36044596+namishkashyap@users.noreply.github.com>',
     [switch]$SkipPublish,
     [switch]$RefreshIcons
 )
