@@ -8,7 +8,7 @@
     <ApplicationId>io.github.namishkashyap.hopo</ApplicationId>
     <ApplicationTitle>hopo</ApplicationTitle>
     <ApplicationDisplayVersion>2.8.1</ApplicationDisplayVersion><ApplicationVersion>16</ApplicationVersion>
-    <Version>2.8.1</Version><Product>hopo</Product>
+    <Version>2.8.1</Version><Product>hopo</Product><Authors>Namish Kashyap</Authors><Company>Namish Kashyap</Company><Copyright>Copyright (c) 2026 Namish Kashyap</Copyright>
     <!-- Google Play takes the app bundle (.aab); the .apk is for installing directly and for testing. -->
     <AndroidPackageFormats>aab;apk</AndroidPackageFormats>
     <RuntimeIdentifiers>android-arm64;android-arm;android-x64</RuntimeIdentifiers>
